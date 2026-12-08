@@ -46,6 +46,26 @@ func main() {
 
 		fmt.Println("task has been created successfully")
 
+	case 2:
+		var InputID int
+		fmt.Println("Get task by ID")
+		fmt.Println("enter task ID:")
+		fmt.Scanln(&InputID)
+
+		for _, t := range *Tasks {
+			if t.ID == InputID {
+				fmt.Println("===Task Found====")
+				fmt.Printf("ID:          %d\n", t.ID)
+				fmt.Printf("Title:       %s\n", t.Title)
+				fmt.Printf("Description: %s\n", t.Description)
+				fmt.Printf("Priority:    %s\n", t.Priority)
+				fmt.Printf("Status:      %s\n", t.Status)
+				fmt.Println("========================")
+			} else {
+				fmt.Println("=====task not found=====")
+			}
+		}
+
 	case 4:
 		fmt.Println("List Tasks")
 		for _, t := range *Tasks {
